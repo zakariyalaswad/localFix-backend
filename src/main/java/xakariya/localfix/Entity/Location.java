@@ -22,6 +22,6 @@ public class Location {
     private Double longitude;
 
     @OneToOne
-    @JoinColumn(name = "user_id")
+    @JoinColumn(name = "id")
     private User user;
 }

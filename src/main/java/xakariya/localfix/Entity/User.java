@@ -1,5 +1,6 @@
 package xakariya.localfix.Entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.*;
 import java.io.Serializable;
@@ -23,13 +24,20 @@ public class User implements Serializable {
     @Column(unique = true, nullable = false)
     private String email;
 
-    @JsonIgnore
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
 
     private String phone;
 
     @Enumerated(EnumType.STRING)
-    private Role role;
+        private Role role;
 
-    private LocalDateTime createdAt = LocalDateTime.now();
+    private LocalDateTime createdAt;
+    @PrePersist
+    public void prePersist() {
+        this.createdAt=LocalDateTime.now();
+    }
+
+    @Column(nullable=true)
+    private LocalDateTime updatedAt;
 }
