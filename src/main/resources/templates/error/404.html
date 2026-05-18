@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Not found')}"></head>
+<body class="app-bg">
+<header th:replace="~{fragments/layout :: topnav}"></header>
+<main style="max-width:800px;margin:0 auto;padding:3rem 1rem;text-align:center;">
+    <h1 style="margin:0;font-size:2.2rem;">404</h1>
+    <p style="margin:.6rem 0 0;color:var(--muted-foreground);">The page you are looking for was not found.</p>
+    <a class="btn-primary" th:href="@{/}" style="margin-top:1rem;">Back home</a>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

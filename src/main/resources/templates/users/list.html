@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Users')}"></head>
+<body class="app-bg">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<header th:replace="~{fragments/layout :: topnav}"></header>
+<main style="max-width:1150px;margin:0 auto;padding:1.5rem 1rem 2rem;">
+    <div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1rem;">
+        <div>
+            <h1 style="margin:0;">Users</h1>
+            <p style="margin:.3rem 0 0;color:var(--muted-foreground);" th:text="${#lists.size(users)} + ' users'"></p>
+        </div>
+        <form method="get" th:action="@{/users}" style="display:flex;gap:.5rem;align-items:center;">
+            <input class="field" name="q" th:value="${q}" placeholder="Search users">
+            <button class="btn-secondary" type="submit">Search</button>
+            <a class="btn-primary" th:href="@{/users/new}">Create user</a>
+        </form>
+    </div>
+    <div class="table-wrapper" style="margin-top:1rem;">
+        <table style="width:100%;border-collapse:collapse;">
+            <thead style="background:color-mix(in srgb,var(--muted) 50%, transparent);">
+            <tr>
+                <th style="text-align:left;padding:.7rem;">Name</th>
+                <th style="text-align:left;padding:.7rem;">Email</th>
+                <th style="text-align:left;padding:.7rem;">Role</th>
+                <th style="text-align:left;padding:.7rem;">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr class="table-row" th:each="u : ${users}">
+                <td style="padding:.7rem;font-weight:600;" th:text="${u.fullName}"></td>
+                <td style="padding:.7rem;color:var(--muted-foreground);" th:text="${u.email}"></td>
+                <td style="padding:.7rem;">
+                    <span class="status-badge" th:classappend="${' status-' + #strings.toLowerCase(u.role.name())}" th:text="${u.role}"></span>
+                </td>
+                <td style="padding:.7rem;display:flex;gap:.4rem;flex-wrap:wrap;">
+                    <a class="btn-secondary" th:href="@{'/users/' + ${u.id}}">View</a>
+                    <a class="btn-secondary" th:href="@{'/users/' + ${u.id} + '/edit'}">Edit</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <div class="empty-state" th:if="${#lists.isEmpty(users)}">No users found.</div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

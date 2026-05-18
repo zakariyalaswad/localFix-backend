@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Messages')}"></head>
+<body class="app-bg">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<header th:replace="~{fragments/layout :: topnav}"></header>
+<main style="max-width:1200px;margin:0 auto;padding:1.2rem 1rem 2rem;">
+    <h1 style="margin:0;">Messages</h1>
+    <div style="margin-top:1rem;display:grid;grid-template-columns:320px 1fr;gap:1rem;">
+        <aside class="soft-card" style="padding:1rem;">
+            <h2 style="margin:0 0 .7rem;">Inbox</h2>
+            <div th:if="${threads != null and !#lists.isEmpty(threads)}" style="display:grid;gap:.5rem;">
+                <a th:each="thread : ${threads}" th:href="@{${thread.link}}" style="display:block;text-decoration:none;color:inherit;padding:.65rem;border:1px solid var(--border);border-radius:.6rem;">
+                    <div style="font-weight:700;" th:text="${thread.title}"></div>
+                    <div style="font-size:.85rem;color:var(--muted-foreground);" th:text="${thread.preview}"></div>
+                </a>
+            </div>
+            <div class="empty-state" th:if="${threads == null or #lists.isEmpty(threads)}">No conversations yet.</div>
+        </aside>
+        <section class="soft-card" style="padding:1rem;">
+            <h2 style="margin:0 0 .7rem;">Thread</h2>
+            <div class="empty-state" th:if="${activeThread == null}">Select a conversation to start chatting.</div>
+            <div th:if="${activeThread != null}">
+                <div style="display:flex;justify-content:space-between;align-items:start;gap:.75rem;flex-wrap:wrap;">
+                    <div>
+                        <h3 style="margin:0;" th:text="${activeThread.providerName}"></h3>
+                        <p style="margin:.2rem 0 0;color:var(--muted-foreground);" th:if="${activeThread.pricePerHour != null}"
+                           th:text="${'$' + activeThread.pricePerHour + '/hr'}"></p>
+                    </div>
+                    <span class="status-badge"
+                          th:if="${activeThread.available != null}"
+                          th:classappend="${activeThread.available} ? ' status-available' : ' status-offline'"
+                          th:text="${activeThread.available} ? 'Available' : 'Offline'"></span>
+                </div>
+                <div style="margin-top:1rem;display:grid;gap:.45rem;max-height:360px;overflow:auto;padding-right:.3rem;">
+                    <div th:if="${conversationMessages == null or #lists.isEmpty(conversationMessages)}"
+                         class="empty-state">No messages yet. Send the first one.</div>
+                    <div th:each="m : ${conversationMessages}"
+                         style="padding:.55rem .7rem;border-radius:.65rem;max-width:80%;"
+                         th:styleappend="${m.mine} ? 'margin-left:auto;background:color-mix(in srgb,var(--primary) 18%, transparent);' : 'margin-right:auto;background:color-mix(in srgb,var(--muted) 60%, transparent);'">
+                        <div th:text="${m.contenu}"></div>
+                        <div style="font-size:.78rem;color:var(--muted-foreground);margin-top:.2rem;" th:text="${m.timeLabel}"></div>
+                    </div>
+                </div>
+                <form th:action="@{/messages}" method="post" style="margin-top:1rem;display:grid;gap:.6rem;">
+                    <input type="hidden" name="recipientId" th:value="${activeThread.recipientId}">
+                    <textarea class="field" rows="4" name="contenu" placeholder="Type your message..." required></textarea>
+                    <div>
+                        <button class="btn-primary" type="submit">Send</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

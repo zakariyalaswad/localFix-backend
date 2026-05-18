@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('User details')}"></head>
+<body class="app-bg">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<header th:replace="~{fragments/layout :: topnav}"></header>
+<main style="max-width:900px;margin:0 auto;padding:1.4rem 1rem 2rem;">
+    <a class="top-link" th:href="@{/users}">← Back to users</a>
+    <section class="soft-card" style="margin-top:.8rem;padding:1.2rem;">
+        <h1 style="margin:0;" th:text="${user.fullName}"></h1>
+        <p style="margin:.35rem 0 0;color:var(--muted-foreground);" th:text="${user.email}"></p>
+        <div style="margin-top:.8rem;display:flex;gap:.6rem;flex-wrap:wrap;">
+            <span class="status-badge" th:classappend="${' status-' + #strings.toLowerCase(user.role.name())}" th:text="${user.role}"></span>
+            <span class="status-badge status-available" th:if="${user.enabled}">Enabled</span>
+            <span class="status-badge status-offline" th:if="${!user.enabled}">Disabled</span>
+        </div>
+        <p style="margin:.7rem 0 0;color:var(--muted-foreground);" th:text="${user.phone != null and !#strings.isEmpty(user.phone) ? user.phone : 'No phone number'}"></p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;">
+            <a class="btn-secondary" th:href="@{'/users/' + ${user.id} + '/edit'}">Edit</a>
+            <form method="post" th:action="@{'/users/' + ${user.id} + '/delete'}" style="margin:0;">
+                <button class="btn-secondary" type="submit">Delete</button>
+            </form>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

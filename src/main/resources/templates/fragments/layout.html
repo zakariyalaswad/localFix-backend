@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' | LocalFix'">LocalFix</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <script defer th:src="@{/js/app.js}"></script>
+</head>
+<body>
+<div th:fragment="flash">
+    <div id="toast-container" class="toast-container">
+        <div class="toast success" th:if="${success}">
+            <div class="toast-title">Success</div>
+            <div class="toast-body" th:text="${success}"></div>
+        </div>
+        <div class="toast error" th:if="${error}">
+            <div class="toast-title">Error</div>
+            <div class="toast-body" th:text="${error}"></div>
+        </div>
+    </div>
+</div>
+
+<header th:fragment="topnav" style="position:sticky;top:0;z-index:40;border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--background) 85%, transparent);backdrop-filter:blur(6px);">
+    <div style="max-width:1200px;margin:0 auto;height:64px;padding:0 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;">
+        <a th:href="@{/}" style="display:flex;align-items:center;gap:.55rem;text-decoration:none;color:inherit;">
+            <span style="display:grid;place-items:center;width:2rem;height:2rem;border-radius:.6rem;background:var(--primary);color:var(--primary-foreground);font-weight:700;">LF</span>
+            <span style="font-weight:700;font-size:1.05rem;">LocalFix</span>
+        </a>
+        <nav style="display:flex;align-items:center;gap:.25rem;">
+            <a class="top-link" th:href="@{/}">Home</a>
+            <a class="top-link" th:href="@{/providers}">Find a pro</a>
+            <a class="top-link" th:href="@{/services}">Services</a>
+            <a class="top-link" th:href="@{/messages}">Messages</a>
+            <a class="top-link" th:href="@{/profile}" th:if="${session.currentUser != null}">Profile</a>
+        </nav>
+        <div style="display:flex;align-items:center;gap:.5rem;">
+            <a class="btn-secondary" th:if="${session.currentUser == null}" th:href="@{/login}">Log in</a>
+            <a class="btn-primary" th:if="${session.currentUser == null}" th:href="@{/register}">Get started</a>
+            <form th:if="${session.currentUser != null}" th:action="@{/logout}" method="post" style="margin:0;">
+                <button class="btn-secondary" type="submit">Log out</button>
+            </form>
+        </div>
+    </div>
+</header>
+
+<footer th:fragment="footer" style="border-top:1px solid var(--border);background:color-mix(in srgb,var(--muted) 45%, transparent);margin-top:3rem;">
+    <div style="max-width:1200px;margin:0 auto;padding:1.2rem 1rem;color:var(--muted-foreground);font-size:.85rem;display:flex;align-items:center;justify-content:space-between;">
+        <span>© 2026 LocalFix</span>
+        <span>Trusted local pros, on demand.</span>
+    </div>
+</footer>
+</body>
+</html>

@@ -1,10 +1,13 @@
 package xakariya.localfix.Entity;
 
-
 import jakarta.persistence.*;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
+@Table(name = "locations")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -16,12 +19,14 @@ public class Location {
     private Long id;
 
     private String city;
+
     private String address;
 
     private Double latitude;
+
     private Double longitude;
 
-    @OneToOne
-    @JoinColumn(name = "id")
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
     private User user;
 }

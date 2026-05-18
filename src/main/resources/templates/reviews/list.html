@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Reviews')}"></head>
+<body class="app-bg">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<header th:replace="~{fragments/layout :: topnav}"></header>
+<main style="max-width:1100px;margin:0 auto;padding:1.5rem 1rem 2rem;">
+    <div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1rem;">
+        <div>
+            <h1 style="margin:0;">Reviews</h1>
+            <p style="margin:.3rem 0 0;color:var(--muted-foreground);" th:text="${#lists.size(reviews)} + ' reviews'"></p>
+        </div>
+        <form method="get" th:action="@{/reviews}" style="display:flex;gap:.5rem;">
+            <input class="field" name="q" th:value="${q}" placeholder="Search comment or user">
+            <button class="btn-secondary" type="submit">Search</button>
+            <a class="btn-primary" th:href="@{/reviews/new}">Write review</a>
+        </form>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:1rem;">
+        <article class="soft-card" style="padding:1rem;" th:each="r : ${reviews}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;">
+                <strong th:text="${r.client != null ? r.client.fullName : 'Client'}"></strong>
+                <span class="status-badge status-client" th:text="${r.rating} + ' / 5'"></span>
+            </div>
+            <p style="margin:.6rem 0 0;color:var(--muted-foreground);" th:text="${r.comment != null and !#strings.isEmpty(r.comment) ? r.comment : 'No comment'}"></p>
+            <p style="margin:.55rem 0 0;font-size:.85rem;color:var(--muted-foreground);" th:text="${r.provider != null and r.provider.user != null ? 'For ' + r.provider.user.fullName : 'Provider unavailable'}"></p>
+            <a class="btn-secondary" style="margin-top:.8rem;" th:href="@{'/reviews/' + ${r.id}}">View details</a>
+        </article>
+        <div class="empty-state" th:if="${#lists.isEmpty(reviews)}">No reviews yet.</div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Login')}"></head>
+<body class="app-bg">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<main style="min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;">
+    <section style="background:var(--primary);color:var(--primary-foreground);padding:3rem;display:flex;flex-direction:column;justify-content:space-between;">
+        <a th:href="@{/}" style="text-decoration:none;color:inherit;font-weight:700;font-size:1.2rem;">LocalFix</a>
+        <div>
+            <h1 style="margin:0;font-size:2rem;">Welcome back</h1>
+            <p style="opacity:.9;">Sign in to manage bookings, messages, and profile settings.</p>
+        </div>
+        <small>Trusted local pros, on demand.</small>
+    </section>
+    <section style="display:flex;align-items:center;justify-content:center;padding:2rem;">
+        <form th:action="@{/login}" th:object="${loginForm}" method="post" class="soft-card" style="padding:1.5rem;width:min(440px,100%);display:grid;gap:.85rem;">
+            <h2 style="margin:0;">Sign in</h2>
+            <div th:if="${#fields.hasGlobalErrors()}" class="empty-state" style="padding:.75rem;" th:each="e : ${#fields.globalErrors()}" th:text="${e}"></div>
+            <label>Email
+                <input class="field" type="email" th:field="*{email}" placeholder="you@example.com">
+            </label>
+            <p style="margin:0;color:var(--danger);font-size:.8rem;" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+            <label>Password
+                <input class="field" type="password" th:field="*{password}" placeholder="••••••••">
+            </label>
+            <p style="margin:0;color:var(--danger);font-size:.8rem;" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
+            <button class="btn-primary" type="submit">Sign in</button>
+            <p style="margin:.35rem 0 0;color:var(--muted-foreground);font-size:.9rem;">No account? <a th:href="@{/register}">Create one</a></p>
+        </form>
+    </section>
+</main>
+</body>
+</html>

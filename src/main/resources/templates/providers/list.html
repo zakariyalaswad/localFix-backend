@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Providers')}"></head>
+<body class="app-bg">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<header th:replace="~{fragments/layout :: topnav}"></header>
+<main style="max-width:1200px;margin:0 auto;padding:1.5rem 1rem 2rem;">
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;">
+        <div>
+            <h1 style="margin:0;">Find a pro</h1>
+            <p style="margin:.3rem 0 0;color:var(--muted-foreground);" th:text="${#lists.size(providers)} + ' providers available'"></p>
+        </div>
+        <form method="get" th:action="@{/providers}" style="display:flex;gap:.5rem;align-items:center;">
+            <input class="field" type="text" name="q" th:value="${q}" placeholder="Search by name or service">
+            <button class="btn-secondary" type="submit">Search</button>
+        </form>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:1rem;">
+        <article class="soft-card" style="padding:1rem;" th:each="p : ${providers}">
+            <div style="display:flex;justify-content:space-between;align-items:start;gap:.5rem;">
+                <div>
+                    <h3 style="margin:0;" th:text="${p.user != null ? p.user.fullName : 'Provider #' + p.id}"></h3>
+                    <p style="margin:.2rem 0 0;color:var(--muted-foreground);font-size:.9rem;" th:text="${p.experienceYears} + ' years experience'"></p>
+                </div>
+                <span class="status-badge" th:classappend="${p.isAvailable} ? ' status-available' : ' status-offline'" th:text="${p.isAvailable} ? 'Available' : 'Offline'"></span>
+            </div>
+            <div style="margin-top:.7rem;color:var(--muted-foreground);font-size:.9rem;" th:text="${p.user != null ? p.user.email : 'No account linked'}"></div>
+            <div style="margin-top:.7rem;font-weight:700;color:var(--primary);" th:text="'$' + ${p.pricePerHour} + '/hr'"></div>
+            <div style="display:flex;gap:.5rem;margin-top:.85rem;flex-wrap:wrap;">
+                <a class="btn-secondary" th:href="@{'/providers/' + ${p.id}}">View</a>
+                <a class="btn-secondary"
+                   th:href="@{'/messages?providerId=' + ${p.id}}"
+                   th:if="${currentUser != null and p.user != null and currentUser.id != p.user.id}">Send message</a>
+                <a class="btn-secondary" th:href="@{'/providers/' + ${p.id} + '/edit'}" th:if="${session.currentUser != null and (session.currentUser.role.name() == 'ADMIN' or (session.currentUser.role.name() == 'PROVIDER' and p.user != null and p.user.id == session.currentUser.id))}">Edit</a>
+            </div>
+        </article>
+        <div class="empty-state" th:if="${#lists.isEmpty(providers)}">No providers match your search.</div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${pageTitle})}"></head>
+<body class="app-bg">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<header th:replace="~{fragments/layout :: topnav}"></header>
+<main style="max-width:800px;margin:0 auto;padding:1.5rem 1rem 2rem;">
+    <h1 style="margin:0;" th:text="${pageTitle}">Service</h1>
+    <form class="soft-card" style="margin-top:1rem;padding:1.2rem;display:grid;gap:.85rem;" th:action="@{${formAction}}" th:object="${serviceForm}" method="post">
+        <label>Name
+            <input class="field" th:field="*{name}" placeholder="Service name">
+        </label>
+        <p style="margin:0;color:var(--danger);font-size:.8rem;" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+
+        <label>Description
+            <textarea class="field" th:field="*{description}" placeholder="Service summary"></textarea>
+        </label>
+
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+            <button class="btn-primary" type="submit">Save service</button>
+            <a class="btn-secondary" th:href="@{/services}">Cancel</a>
+        </div>
+    </form>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

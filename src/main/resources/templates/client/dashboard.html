@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Client dashboard')}"></head>
+<body class="app-bg">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<header th:replace="~{fragments/layout :: topnav}"></header>
+<main style="max-width:1200px;margin:0 auto;padding:1.5rem 1rem 2rem;">
+    <h1 style="margin:0;">My dashboard</h1>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin-top:1rem;">
+        <div class="soft-card" style="padding:1rem;"><div style="color:var(--muted-foreground);font-size:.85rem;">Recommended providers</div><div style="font-size:1.6rem;font-weight:700;" th:text="${#lists.size(providers)}"></div></div>
+        <div class="soft-card" style="padding:1rem;"><div style="color:var(--muted-foreground);font-size:.85rem;">Available services</div><div style="font-size:1.6rem;font-weight:700;" th:text="${#lists.size(services)}"></div></div>
+    </div>
+
+    <section class="soft-card" style="margin-top:1rem;padding:1rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;">
+            <h2 style="margin:0;">Recommended for you</h2>
+            <a class="top-link" th:href="@{/providers}">Explore marketplace</a>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.8rem;margin-top:.8rem;">
+            <article class="soft-card" style="padding:.9rem;" th:each="p : ${providers}">
+                <div style="font-weight:700;" th:text="${p.user != null ? p.user.fullName : 'Provider #' + p.id}"></div>
+                <div style="color:var(--muted-foreground);margin-top:.2rem;" th:text="${p.experienceYears} + ' years experience'"></div>
+                <div style="font-weight:700;color:var(--primary);margin-top:.55rem;" th:text="'$' + ${p.pricePerHour} + '/hr'"></div>
+                <a class="btn-secondary" style="margin-top:.6rem;" th:href="@{'/providers/' + ${p.id}}">View</a>
+            </article>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

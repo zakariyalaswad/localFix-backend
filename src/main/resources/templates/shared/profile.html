@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Profile')}"></head>
+<body class="app-bg">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<header th:replace="~{fragments/layout :: topnav}"></header>
+<main style="max-width:1100px;margin:0 auto;padding:1.5rem 1rem 2rem;">
+    <h1 style="margin:0;">My profile</h1>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem;">
+        <section class="soft-card" style="padding:1.1rem;">
+            <h2 style="margin:0 0 .7rem;">Account details</h2>
+            <form th:action="@{/profile}" th:object="${userForm}" method="post" style="display:grid;gap:.8rem;">
+                <label>Full name
+                    <input class="field" th:field="*{fullName}">
+                </label>
+                <p style="margin:0;color:var(--danger);font-size:.8rem;" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></p>
+                <label>Email
+                    <input class="field" type="email" th:field="*{email}">
+                </label>
+                <p style="margin:0;color:var(--danger);font-size:.8rem;" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+                <label>Phone
+                    <input class="field" th:field="*{phone}">
+                </label>
+                <label>Role
+                    <input class="field" th:value="${user.role}" disabled>
+                </label>
+                <button class="btn-primary" type="submit">Save profile</button>
+            </form>
+        </section>
+
+        <section class="soft-card" style="padding:1.1rem;">
+            <h2 style="margin:0 0 .7rem;">Location</h2>
+            <form th:action="@{/profile/location}" method="post" style="display:grid;gap:.75rem;">
+                <label>City
+                    <input id="city" class="field" name="city" th:value="${location != null ? location.city : ''}" placeholder="City">
+                </label>
+                <label>Address
+                    <input id="address" class="field" name="address" th:value="${location != null ? location.address : ''}" placeholder="Street, building">
+                </label>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem;">
+                    <label>Latitude
+                        <input id="latitude" class="field" name="latitude" th:value="${location != null ? location.latitude : ''}" placeholder="31.95">
+                    </label>
+                    <label>Longitude
+                        <input id="longitude" class="field" name="longitude" th:value="${location != null ? location.longitude : ''}" placeholder="35.91">
+                    </label>
+                </div>
+                <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+                    <button class="btn-primary" type="submit">Save location</button>
+                    <button class="btn-secondary" type="button" onclick="detectLocation()">Detect location</button>
+                </div>
+                <small id="location-status" style="color:var(--muted-foreground);"></small>
+            </form>
+            <div id="location-map" class="map-panel" style="margin-top:.75rem;" th:if="${location != null and location.latitude != null and location.longitude != null}"></div>
+        </section>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:inline="javascript">
+    const lat = /*[[${location != null ? location.latitude : null}]]*/ null;
+    const lng = /*[[${location != null ? location.longitude : null}]]*/ null;
+    if (lat !== null && lng !== null) {
+        window.renderLocalFixMap(lat, lng, "Profile location");
+    }
+</script>
+</body>
+</html>

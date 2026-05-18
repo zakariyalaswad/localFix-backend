@@ -1,0 +1,21 @@
+fullName,email,passwordHash,phone,role,enabled
+Amina Khalid,amina.khalid@localfix.dev,$2a$10$7EqJtq98hPqEX7fNZaFWoOHi6fLQ2fF6A5x2X5/C/PObbIVdQydbK,+962790000001,CLIENT,true
+Omar Saleh,omar.saleh@localfix.dev,$2a$10$7EqJtq98hPqEX7fNZaFWoOHi6fLQ2fF6A5x2X5/C/PObbIVdQydbK,+962790000002,CLIENT,true
+Lina Haddad,lina.haddad@localfix.dev,$2a$10$7EqJtq98hPqEX7fNZaFWoOHi6fLQ2fF6A5x2X5/C/PObbIVdQydbK,+962790000003,CLIENT,true
+Yousef Nasser,yousef.nasser@localfix.dev,$2a$10$7EqJtq98hPqEX7fNZaFWoOHi6fLQ2fF6A5x2X5/C/PObbIVdQydbK,+962790000004,CLIENT,true
+Rana Zaid,rana.zaid@localfix.dev,$2a$10$7EqJtq98hPqEX7fNZaFWoOHi6fLQ2fF6A5x2X5/C/PObbIVdQydbK,+962790000005,CLIENT,true
+Tariq Bader,tariq.bader@localfix.dev,$2a$10$7EqJtq98hPqEX7fNZaFWoOHi6fLQ2fF6A5x2X5/C/PObbIVdQydbK,+962790000006,CLIENT,true
+Nour Samir,nour.samir@localfix.dev,$2a$10$7EqJtq98hPqEX7fNZaFWoOHi6fLQ2fF6A5x2X5/C/PObbIVdQydbK,+962790000007,CLIENT,true
+Hani Faris,hani.faris@localfix.dev,$2a$10$7EqJtq98hPqEX7fNZaFWoOHi6fLQ2fF6A5x2X5/C/PObbIVdQydbK,+962790000008,CLIENT,true
+Maha Adel,maha.adel@localfix.dev,$2a$10$7EqJtq98hPqEX7fNZaFWoOHi6fLQ2fF6A5x2X5/C/PObbIVdQydbK,+962790000009,CLIENT,true
+Zaid Darwish,zaid.darwish@localfix.dev,$2a$10$7EqJtq98hPqEX7fNZaFWoOHi6fLQ2fF6A5x2X5/C/PObbIVdQydbK,+962790000010,CLIENT,true
+Samer Khoury,samer.khoury@localfix.dev,$2a$10$7EqJtq98hPqEX7fNZaFWoOHi6fLQ2fF6A5x2X5/C/PObbIVdQydbK,+962790000011,PROVIDER,true
+Dina Mansour,dina.mansour@localfix.dev,$2a$10$7EqJtq98hPqEX7fNZaFWoOHi6fLQ2fF6A5x2X5/C/PObbIVdQydbK,+962790000012,PROVIDER,true
+Khaled Issa,khaled.issa@localfix.dev,$2a$10$7EqJtq98hPqEX7fNZaFWoOHi6fLQ2fF6A5x2X5/C/PObbIVdQydbK,+962790000013,PROVIDER,true
+Heba Fadi,heba.fadi@localfix.dev,$2a$10$7EqJtq98hPqEX7fNZaFWoOHi6fLQ2fF6A5x2X5/C/PObbIVdQydbK,+962790000014,PROVIDER,true
+Firas Odeh,firas.odeh@localfix.dev,$2a$10$7EqJtq98hPqEX7fNZaFWoOHi6fLQ2fF6A5x2X5/C/PObbIVdQydbK,+962790000015,PROVIDER,true
+Mariam Rami,mariam.rami@localfix.dev,$2a$10$7EqJtq98hPqEX7fNZaFWoOHi6fLQ2fF6A5x2X5/C/PObbIVdQydbK,+962790000016,PROVIDER,true
+Ahmad Jamal,ahmad.jamal@localfix.dev,$2a$10$7EqJtq98hPqEX7fNZaFWoOHi6fLQ2fF6A5x2X5/C/PObbIVdQydbK,+962790000017,PROVIDER,true
+Reem Nabil,reem.nabil@localfix.dev,$2a$10$7EqJtq98hPqEX7fNZaFWoOHi6fLQ2fF6A5x2X5/C/PObbIVdQydbK,+962790000018,PROVIDER,true
+Admin One,admin.one@localfix.dev,$2a$10$7EqJtq98hPqEX7fNZaFWoOHi6fLQ2fF6A5x2X5/C/PObbIVdQydbK,+962790000019,ADMIN,true
+Admin Two,admin.two@localfix.dev,$2a$10$7EqJtq98hPqEX7fNZaFWoOHi6fLQ2fF6A5x2X5/C/PObbIVdQydbK,+962790000020,ADMIN,true

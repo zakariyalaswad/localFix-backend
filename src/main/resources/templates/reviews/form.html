@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${pageTitle})}"></head>
+<body class="app-bg">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<header th:replace="~{fragments/layout :: topnav}"></header>
+<main style="max-width:900px;margin:0 auto;padding:1.5rem 1rem 2rem;">
+    <h1 style="margin:0;" th:text="${pageTitle}">Review</h1>
+    <form class="soft-card" style="margin-top:1rem;padding:1.2rem;display:grid;gap:.85rem;" th:action="@{${formAction}}" th:object="${reviewForm}" method="post">
+        <label>Rating
+            <input class="field" type="number" min="1" max="5" th:field="*{rating}">
+        </label>
+        <p style="margin:0;color:var(--danger);font-size:.8rem;" th:if="${#fields.hasErrors('rating')}" th:errors="*{rating}"></p>
+
+        <label>Comment
+            <textarea class="field" th:field="*{comment}" placeholder="Share your feedback"></textarea>
+        </label>
+
+        <label>Client
+            <select class="field" th:field="*{clientId}">
+                <option value="">Select client</option>
+                <option th:each="u : ${users}" th:value="${u.id}" th:text="${u.fullName + ' (' + u.email + ')'}"></option>
+            </select>
+        </label>
+        <p style="margin:0;color:var(--danger);font-size:.8rem;" th:if="${#fields.hasErrors('clientId')}" th:errors="*{clientId}"></p>
+
+        <label>Provider
+            <select class="field" th:field="*{providerId}">
+                <option value="">Select provider</option>
+                <option th:each="p : ${providers}" th:value="${p.id}" th:text="${p.user != null ? p.user.fullName : 'Provider #' + p.id}"></option>
+            </select>
+        </label>
+        <p style="margin:0;color:var(--danger);font-size:.8rem;" th:if="${#fields.hasErrors('providerId')}" th:errors="*{providerId}"></p>
+
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+            <button class="btn-primary" type="submit">Save review</button>
+            <a class="btn-secondary" th:href="@{/reviews}">Cancel</a>
+        </div>
+    </form>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

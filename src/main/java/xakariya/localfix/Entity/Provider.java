@@ -1,10 +1,16 @@
 package xakariya.localfix.Entity;
 
 import jakarta.persistence.*;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
+@Table(name = "providers")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -16,18 +22,21 @@ public class Provider {
     private Long id;
 
     private int experienceYears;
+
     private Double pricePerHour;
+
+    @Column(name = "is_available")
     private Boolean isAvailable = true;
 
-    @OneToOne
+    @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
     private User user;
 
-    @ManyToMany
+    @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "provider_services",
             joinColumns = @JoinColumn(name = "provider_id"),
             inverseJoinColumns = @JoinColumn(name = "service_id")
     )
-    private java.util.List<ServiceEntity> services;
+    private List<ServiceEntity> services = new ArrayList<>();
 }

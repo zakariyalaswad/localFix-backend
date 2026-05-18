@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${pageTitle})}"></head>
+<body class="app-bg">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<header th:replace="~{fragments/layout :: topnav}"></header>
+<main style="max-width:850px;margin:0 auto;padding:1.5rem 1rem 2rem;">
+    <h1 style="margin:0;" th:text="${pageTitle}">User</h1>
+    <form class="soft-card" style="margin-top:1rem;padding:1.2rem;display:grid;gap:.85rem;" th:action="@{${formAction}}" th:object="${userForm}" method="post">
+        <label>Full name
+            <input class="field" th:field="*{fullName}" placeholder="Name">
+        </label>
+        <p style="margin:0;color:var(--danger);font-size:.8rem;" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></p>
+        <label>Email
+            <input class="field" type="email" th:field="*{email}" placeholder="user@example.com">
+        </label>
+        <p style="margin:0;color:var(--danger);font-size:.8rem;" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+        <label>Phone
+            <input class="field" th:field="*{phone}" placeholder="+962...">
+        </label>
+        <label>Role
+            <select class="field" th:field="*{role}">
+                <option th:each="r : ${roles}" th:value="${r}" th:text="${r}"></option>
+            </select>
+        </label>
+        <p style="margin:0;color:var(--danger);font-size:.8rem;" th:if="${#fields.hasErrors('role')}" th:errors="*{role}"></p>
+        <label>Password
+            <input class="field" type="password" th:field="*{password}" placeholder="Leave blank to keep unchanged">
+        </label>
+        <p style="margin:0;color:var(--danger);font-size:.8rem;" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
+        <label>Confirm password
+            <input class="field" type="password" th:field="*{confirmPassword}">
+        </label>
+        <p style="margin:0;color:var(--danger);font-size:.8rem;" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></p>
+        <p style="margin:0;color:var(--danger);" th:if="${error}" th:text="${error}"></p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+            <button class="btn-primary" type="submit">Save user</button>
+            <a class="btn-secondary" th:href="@{/users}">Cancel</a>
+        </div>
+    </form>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

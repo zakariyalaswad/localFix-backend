@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Provider dashboard')}"></head>
+<body class="app-bg">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<header th:replace="~{fragments/layout :: topnav}"></header>
+<main style="max-width:1100px;margin:0 auto;padding:1.5rem 1rem 2rem;">
+    <h1 style="margin:0;">Pro dashboard</h1>
+    <section class="soft-card" style="margin-top:1rem;padding:1.2rem;">
+        <h2 style="margin:0 0 .5rem;" th:text="${provider != null and provider.user != null ? provider.user.fullName : 'Provider profile'}"></h2>
+        <p style="margin:0;color:var(--muted-foreground);" th:text="${provider != null ? provider.experienceYears + ' years experience • $' + provider.pricePerHour + '/hr' : 'No provider profile found'}"></p>
+        <p style="margin:.4rem 0 0;color:var(--muted-foreground);" th:if="${location != null}" th:text="${location.city != null ? location.city : 'No city'} + (location.address != null ? ' • ' + location.address : '')"></p>
+        <div style="margin-top:.8rem;">
+            <span class="status-badge" th:classappend="${provider != null and provider.isAvailable} ? ' status-available' : ' status-offline'" th:text="${provider != null and provider.isAvailable} ? 'Available' : 'Offline'"></span>
+        </div>
+    </section>
+
+    <section class="soft-card" style="margin-top:1rem;padding:1.2rem;">
+        <h2 style="margin:0 0 .7rem;">Provider details</h2>
+        <form th:action="@{/providers/me/profile}" method="post" style="display:grid;gap:.7rem;max-width:520px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem;">
+                <label>Experience years
+                    <input class="field" type="number" min="0" name="experienceYears" th:value="${provider != null ? provider.experienceYears : 0}">
+                </label>
+                <label>Price per hour
+                    <input class="field" type="number" min="0" step="0.01" name="pricePerHour" th:value="${provider != null and provider.pricePerHour != null ? provider.pricePerHour : 0}">
+                </label>
+            </div>
+            <label style="display:flex;align-items:center;gap:.5rem;">
+                <input type="checkbox" name="available" th:checked="${provider != null and provider.isAvailable}">
+                Available for bookings
+            </label>
+            <div>
+                <button class="btn-primary" type="submit">Update profile details</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="soft-card" style="margin-top:1rem;padding:1.2rem;">
+        <h2 style="margin:0 0 .7rem;">My service categories</h2>
+        <form th:action="@{/providers/me/services}" method="post" style="display:grid;gap:.45rem;">
+            <label th:each="s : ${services}" style="display:flex;align-items:center;gap:.5rem;padding:.45rem .6rem;border:1px solid var(--border);border-radius:.6rem;">
+                <input type="checkbox" name="serviceIds" th:value="${s.id}" th:checked="${provider != null and provider.services != null and #lists.contains(provider.services.![id], s.id)}">
+                <span th:text="${s.name}"></span>
+            </label>
+            <div style="margin-top:.35rem;">
+                <button class="btn-primary" type="submit">Update services</button>
+            </div>
+        </form>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

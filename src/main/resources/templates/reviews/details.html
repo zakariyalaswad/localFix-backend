@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Review details')}"></head>
+<body class="app-bg">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<header th:replace="~{fragments/layout :: topnav}"></header>
+<main style="max-width:900px;margin:0 auto;padding:1.4rem 1rem 2rem;">
+    <a class="top-link" th:href="@{/reviews}">← Back to reviews</a>
+    <section class="soft-card" style="margin-top:.8rem;padding:1.2rem;">
+        <h1 style="margin:0;">Review #<span th:text="${review.id}"></span></h1>
+        <p style="margin:.45rem 0 0;color:var(--muted-foreground);">Client:
+            <span th:text="${review.client != null ? review.client.fullName : 'Unknown'}"></span>
+        </p>
+        <p style="margin:.2rem 0 0;color:var(--muted-foreground);">Provider:
+            <span th:text="${review.provider != null and review.provider.user != null ? review.provider.user.fullName : 'Unknown'}"></span>
+        </p>
+        <p style="margin:.2rem 0 0;color:var(--muted-foreground);">Rating:
+            <span class="status-badge status-client" th:text="${review.rating} + ' / 5'"></span>
+        </p>
+        <p style="margin:1rem 0 0;" th:text="${review.comment != null and !#strings.isEmpty(review.comment) ? review.comment : 'No written comment'}"></p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;">
+            <a class="btn-secondary" th:href="@{'/reviews/' + ${review.id} + '/edit'}">Edit</a>
+            <form method="post" th:action="@{'/reviews/' + ${review.id} + '/delete'}" style="margin:0;">
+                <button class="btn-secondary" type="submit">Delete</button>
+            </form>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

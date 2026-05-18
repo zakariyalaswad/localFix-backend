@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admin dashboard')}"></head>
+<body class="app-bg">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<header th:replace="~{fragments/layout :: topnav}"></header>
+<main style="max-width:1200px;margin:0 auto;padding:1.5rem 1rem 2rem;">
+    <h1 style="margin:0;">Admin panel</h1>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.8rem;margin-top:1rem;">
+        <div class="soft-card" style="padding:1rem;"><div style="color:var(--muted-foreground);font-size:.85rem;">Users</div><div style="font-size:1.6rem;font-weight:700;" th:text="${usersCount}"></div></div>
+        <div class="soft-card" style="padding:1rem;"><div style="color:var(--muted-foreground);font-size:.85rem;">Providers</div><div style="font-size:1.6rem;font-weight:700;" th:text="${providersCount}"></div></div>
+        <div class="soft-card" style="padding:1rem;"><div style="color:var(--muted-foreground);font-size:.85rem;">Services</div><div style="font-size:1.6rem;font-weight:700;" th:text="${servicesCount}"></div></div>
+        <div class="soft-card" style="padding:1rem;"><div style="color:var(--muted-foreground);font-size:.85rem;">Reviews</div><div style="font-size:1.6rem;font-weight:700;" th:text="${reviewsCount}"></div></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem;">
+        <section class="soft-card" style="padding:1rem;">
+            <h2 style="margin:0 0 .7rem;">Recent users</h2>
+            <div class="table-wrapper">
+                <table style="width:100%;border-collapse:collapse;">
+                    <tr th:each="u : ${users}" class="table-row">
+                        <td style="padding:.6rem .7rem;" th:text="${u.fullName}"></td>
+                        <td style="padding:.6rem .7rem;color:var(--muted-foreground);" th:text="${u.email}"></td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+        <section class="soft-card" style="padding:1rem;">
+            <h2 style="margin:0 0 .7rem;">Recent providers</h2>
+            <div class="table-wrapper">
+                <table style="width:100%;border-collapse:collapse;">
+                    <tr th:each="p : ${providers}" class="table-row">
+                        <td style="padding:.6rem .7rem;" th:text="${p.user != null ? p.user.fullName : 'Provider #' + p.id}"></td>
+                        <td style="padding:.6rem .7rem;color:var(--muted-foreground);" th:text="'$' + ${p.pricePerHour} + '/hr'"></td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

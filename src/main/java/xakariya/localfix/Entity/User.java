@@ -5,9 +5,14 @@ import jakarta.persistence.*;
 import lombok.*;
 import java.io.Serializable;
 import java.time.LocalDateTime;
-import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
+@Table(
+        name = "users",
+        indexes = {
+                @Index(name = "idx_users_email", columnList = "email", unique = true)
+        }
+)
 @Getter
 @Setter
 @NoArgsConstructor
@@ -24,20 +29,31 @@ public class User implements Serializable {
     @Column(unique = true, nullable = false)
     private String email;
 
+    @Column(nullable = false)
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
 
     private String phone;
 
     @Enumerated(EnumType.STRING)
-        private Role role;
+    @Column(nullable = false, length = 20)
+    private Role role;
 
+    @Column(nullable = false)
+    private Boolean enabled = true;
+
+    @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
+
+    private LocalDateTime updatedAt;
+
     @PrePersist
     public void prePersist() {
-        this.createdAt=LocalDateTime.now();
+        this.createdAt = LocalDateTime.now();
     }
 
-    @Column(nullable=true)
-    private LocalDateTime updatedAt;
+    @PreUpdate
+    public void preUpdate() {
+        this.updatedAt = LocalDateTime.now();
+    }
 }

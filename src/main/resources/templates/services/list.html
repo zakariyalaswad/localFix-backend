@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Services')}"></head>
+<body class="app-bg">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<header th:replace="~{fragments/layout :: topnav}"></header>
+<main style="max-width:1050px;margin:0 auto;padding:1.5rem 1rem 2rem;">
+    <div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1rem;">
+        <div>
+            <h1 style="margin:0;">Service catalog</h1>
+            <p style="margin:.3rem 0 0;color:var(--muted-foreground);" th:text="${#lists.size(services)} + ' services'"></p>
+        </div>
+        <form method="get" th:action="@{/services}" style="display:flex;gap:.5rem;align-items:center;">
+            <input class="field" name="q" th:value="${q}" placeholder="Search services">
+            <button class="btn-secondary" type="submit">Search</button>
+            <a class="btn-primary" th:href="@{/services/new}" th:if="${session.currentUser != null and session.currentUser.role.name() == 'ADMIN'}">New service</a>
+        </form>
+    </div>
+    <div class="table-wrapper" style="margin-top:1rem;">
+        <table style="width:100%;border-collapse:collapse;">
+            <thead style="background:color-mix(in srgb,var(--muted) 50%, transparent);">
+            <tr>
+                <th style="text-align:left;padding:.7rem;">Name</th>
+                <th style="text-align:left;padding:.7rem;">Description</th>
+                <th style="text-align:left;padding:.7rem;">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr class="table-row" th:each="s : ${services}">
+                <td style="padding:.7rem;font-weight:600;" th:text="${s.name}"></td>
+                <td style="padding:.7rem;color:var(--muted-foreground);" th:text="${s.description != null and !#strings.isEmpty(s.description) ? s.description : 'No description'}"></td>
+                <td style="padding:.7rem;display:flex;gap:.4rem;flex-wrap:wrap;">
+                    <a class="btn-secondary" th:href="@{'/services/' + ${s.id}}">View</a>
+                    <a class="btn-secondary" th:href="@{'/services/' + ${s.id} + '/edit'}" th:if="${session.currentUser != null and session.currentUser.role.name() == 'ADMIN'}">Edit</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <div class="empty-state" th:if="${#lists.isEmpty(services)}">No services found.</div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

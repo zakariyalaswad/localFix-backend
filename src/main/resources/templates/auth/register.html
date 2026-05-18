@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Register')}"></head>
+<body class="app-bg">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<main style="min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;">
+    <section style="background:var(--primary);color:var(--primary-foreground);padding:3rem;display:flex;flex-direction:column;justify-content:space-between;">
+        <a th:href="@{/}" style="text-decoration:none;color:inherit;font-weight:700;font-size:1.2rem;">LocalFix</a>
+        <div>
+            <h1 style="margin:0;font-size:2rem;">Create your account</h1>
+            <p style="opacity:.9;">Join as a client or provider in less than a minute.</p>
+        </div>
+        <small>Grow your local service network with LocalFix.</small>
+    </section>
+    <section style="display:flex;align-items:center;justify-content:center;padding:2rem;">
+        <form th:action="@{/register}" th:object="${userForm}" method="post" class="soft-card" style="padding:1.5rem;width:min(460px,100%);display:grid;gap:.85rem;">
+            <h2 style="margin:0;">Register</h2>
+            <label>Full name
+                <input class="field" type="text" th:field="*{fullName}" placeholder="Jane Doe">
+            </label>
+            <p style="margin:0;color:var(--danger);font-size:.8rem;" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></p>
+            <label>Email
+                <input class="field" type="email" th:field="*{email}" placeholder="you@example.com">
+            </label>
+            <p style="margin:0;color:var(--danger);font-size:.8rem;" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+            <label>Phone
+                <input class="field" type="text" th:field="*{phone}" placeholder="+962...">
+            </label>
+            <label>Role
+                <select class="field" th:field="*{role}">
+                    <option th:each="r : ${roles}" th:value="${r}" th:text="${r}"></option>
+                </select>
+            </label>
+            <p style="margin:0;color:var(--danger);font-size:.8rem;" th:if="${#fields.hasErrors('role')}" th:errors="*{role}"></p>
+            <label>Password
+                <input class="field" type="password" th:field="*{password}" placeholder="At least 6 chars">
+            </label>
+            <p style="margin:0;color:var(--danger);font-size:.8rem;" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
+            <label>Confirm password
+                <input class="field" type="password" th:field="*{confirmPassword}">
+            </label>
+            <p style="margin:0;color:var(--danger);font-size:.8rem;" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></p>
+            <p th:if="${error}" style="margin:0;color:var(--danger);" th:text="${error}"></p>
+            <button class="btn-primary" type="submit">Create account</button>
+            <p style="margin:.35rem 0 0;color:var(--muted-foreground);font-size:.9rem;">Already registered? <a th:href="@{/login}">Sign in</a></p>
+        </form>
+    </section>
+</main>
+</body>
+</html>
